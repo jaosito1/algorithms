@@ -1,10 +1,20 @@
 from random import randint
 from timeit import repeat
 
-# Utils ======================================================================
+# Outils =====================================================================
 
 
 def run_sorting_algorithm(algorithm: str, arr: list[int]) -> None:
+    """
+    Exécute et mesure le temps d'exécution d'un algorithme de tri.
+    
+    Args:
+        algorithm (str): Le nom de la fonction d'algorithme de tri à tester
+        arr (list[int]): La liste d'entiers à trier
+        
+    Returns:
+        None: Affiche le résultat dans la console
+    """
     setup_code = f"from __main__ import {algorithm}"
     stmt = f"{algorithm}({arr})"
 
@@ -13,86 +23,44 @@ def run_sorting_algorithm(algorithm: str, arr: list[int]) -> None:
 
 
 def randList(n: int, lim: int) -> list[int]:
-    # Intialize array with length of n
+    """
+    Génère une liste d'entiers aléatoires pour les tests de tri.
+    
+    Crée une liste de taille n contenant des entiers aléatoires
+    dans l'intervalle donné.
+    
+    Args:
+        n (int): La taille de la liste à générer
+        lim (int): La limite supérieure pour les valeurs aléatoires
+        
+    Returns:
+        list[int]: Une liste de n entiers aléatoires entre 0 et lim-1
+    """
+
+    # Initialiser une liste de taille n
     res = [0] * n
 
+    # On remplie chaque element de la liste avec un entier aléatoire
     for i in range(n - 1):
         res[i] = randint(0, lim - 1)
 
     return res
 
 
-# Algorithms =================================================================
+# Algorithmes ===============================================================
 
 
 def pythonSort(arr: list[int]) -> None:
+    """
+    Trie une liste en utilisant l'algorithme de tri intégré de Python.
+    
+    Args:
+        arr (list[int]): La liste d'entiers à trier
+        
+    Returns:
+        None: La liste est triée en place
+    """
     arr.sort()
-
-
-def selectionSort(arr: list[int]) -> None:
-    for i in range(len(arr)):
-        min_idx = i
-
-        for j in range(i + 1, len(arr)):
-            if arr[j] < arr[min_idx]:
-                min_idx = j
-
-        arr[min_idx], arr[i] = arr[i], arr[min_idx]
-
-
-def bubbleSort(arr: list[int]) -> None:
-    n = len(arr)
-    swapped = False
-
-    for i in range(n):
-        swapped = False
-
-        for j in range(n - i - 1):
-            if arr[j] > arr[j + 1]:
-                arr[j], arr[j + 1] = arr[j + 1], arr[j]
-                swapped = True
-
-        if not swapped:
-            break
-
-
-def cocktailSort(arr: list[int]) -> None:
-    n = len(arr)
-    start, end = 0, n - 1
-    swapped = True
-
-    while swapped:
-        swapped = False
-
-        for i in range(start, end):
-            if arr[i] > arr[i + 1]:
-                arr[i], arr[i + 1] = arr[i + 1], arr[i]
-                swapped = True
-
-        if not swapped:
-            break
-
-        swapped = False
-        end -= 1
-
-        for i in range(end - 1, start - 1, -1):
-            if arr[i] > arr[i + 1]:
-                arr[i + 1], arr[i] = arr[i], arr[i + 1]
-                swapped = True
-
-        start += 1
-
-
-# def insertionSortDesc(arr: list[int]) -> None:
-#     n = len(arr)
-#     j = 0
-#
-#     for i in range(n - 1):
-#         ...
-#         j += 1
-#
-#
-# def gnomeSort(arr: list[int]) -> None: ...
 
 
 # Main ======================================================================
@@ -102,6 +70,3 @@ if __name__ == "__main__":
     arr = randList(n, lim)
 
     run_sorting_algorithm(algorithm="pythonSort", arr=arr)
-    run_sorting_algorithm(algorithm="selectionSort", arr=arr)
-    run_sorting_algorithm(algorithm="bubbleSort", arr=arr)
-    run_sorting_algorithm(algorithm="cocktailSort", arr=arr)
